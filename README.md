@@ -1,2 +1,0 @@
-# ghazaryansetings
-ghazaryan setings
