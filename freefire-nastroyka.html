@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="hy-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ghazaryan Nastroyka</title>
+<meta name="claude:search" content="Free Fire sensitivity settings by phone model, in Armenian written with Latin letters. The visitor searches for a phone and sees suggested slider values.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&display=swap');
+:root{color-scheme:light;--bg:#eef1ee;--card:#fff;--ink:#17211b;--mute:#56645b;--acc:#c24e00;--line:#d3dad4;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121a16;--card:#1b2620;--ink:#eef3ee;--mute:#9fb0a5;--acc:#ff9330;--line:#2d3b33}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121a16;--card:#1b2620;--ink:#eef3ee;--mute:#9fb0a5;--acc:#ff9330;--line:#2d3b33}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Chakra Petch',system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:20px 14px}
+h1{margin:0 0 4px;font-size:2rem;line-height:1.1}
+p{margin:0 0 14px;color:var(--mute)}
+input{width:100%;padding:13px;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:8px;margin-bottom:12px}
+input:focus,summary:focus-visible{outline:2px solid var(--acc)}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:8px}
+summary{padding:13px;font-weight:700;cursor:pointer}
+details[open] summary{color:var(--acc)}
+.s{display:grid;grid-template-columns:7.5em 1fr 2.5em;gap:8px;align-items:center;padding:4px 13px}
+.s i{height:8px;background:var(--line)}
+.s b{display:block;height:100%;background:var(--acc)}
+.s:last-child{padding-bottom:14px}
+#tabs{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+button{padding:14px;font:700 1rem inherit;font-family:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:8px;cursor:pointer}
+button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+</style>
+</head>
+<body>
+<main>
+<h1>Ghazaryan Nastroyka</h1>
+<p>Free Fire. Yntri qo heraxosi tesaky:</p>
+<div id="tabs"></div>
+<p>Gri heraxosi anuny u sxmi vrayy. Tvery motavor en (0–200). Porci Training-um u poxi ±5–10:</p>
+<input id="q" type="search" placeholder="Orinak՝ Redmi Note 12" aria-label="Pntrel heraxos">
+<div id="list"></div>
+<p id="none" hidden>Ays heraxosy chka. yntri nman modely kam sksi General 180-ic:</p>
+</main>
+<script>
+const names=['General','Red Dot','2x Scope','4x Scope','Sniper Scope','Free Look'];
+const x=(pre,str)=>str.split(',').map(m=>pre+m);
+const G={
+'SAMSUNG - ANDROID':[
+...x('Galaxy S','8,8+,9,9+,10e,10,10+,20,20+,20 Ultra,20 FE,21,21+,21 Ultra,21 FE,22,22+,22 Ultra,23,23+,23 Ultra,23 FE,24,24+,24 Ultra,24 FE,25,25+,25 Ultra,25 Edge,25 FE,26,26+,26 Ultra,26 FE'),
+...x('Galaxy Note ','8,9,10,10+,20,20 Ultra'),
+...x('Galaxy Z Fold','3,4,5,6,7,8'),...x('Galaxy Z Flip','3,4,5,6,7,8'),
+...x('Galaxy A','01,02,02s,03,03s,04,04s,05,05s,06,07,10,11,12,13,14,15,16,17,20,21s,22,23,24,25,26,30,31,32,33,34,35,36,37,50,51,52,53,54,55,56,57,70,71,72,73'),
+...x('Galaxy M','11,12,13,14,15,21,31,32,33,34,35,51,52,53,54,55')],
+'IOS - IPHONE':x('iPhone ','6s,6s Plus,SE (2016),7,7 Plus,8,8 Plus,X,XR,XS,XS Max,11,11 Pro,11 Pro Max,SE (2020),12 mini,12,12 Pro,12 Pro Max,13 mini,13,13 Pro,13 Pro Max,SE (2022),14,14 Plus,14 Pro,14 Pro Max,15,15 Plus,15 Pro,15 Pro Max,16,16 Plus,16 Pro,16 Pro Max,16e,17,Air,17 Pro,17 Pro Max,17e,18 Pro,18 Pro Max,Duo'),
+'URISH ANDROID':['Redmi 10','Redmi 12','Redmi 13','Redmi 14C','Redmi Note 11','Redmi Note 12','Redmi Note 13','Redmi Note 14','Poco X5 Pro','Poco X6 Pro','Poco X7 Pro','Poco F6','Realme C55','Realme C65','Tecno Spark 20','Tecno Spark 30','Infinix Hot 40','Infinix Hot 50','Honor X8','Honor X9b','Vivo Y36','Oppo A78']};
+function vals(g,n){
+let b;
+if(g[0]=='I')b=/6s|7|8|2016/.test(n)&&!/1[78]/.test(n)?182:/X|11|2020|12/.test(n)?170:/13|14|2022/.test(n)?162:155;
+else if(/ S(2[1-6])| Z |Poco/.test(n))b=164;
+else if(/ S|Note (8|9|10|20)|A[357]\d|M5/.test(n)&&g[0]=='S')b=176;
+else b=190;
+return[b,b-10,b-18,b-25,Math.round(b/2)-8,b-50]}
+const list=document.getElementById('list'),q=document.getElementById('q'),tabs=document.getElementById('tabs'),none=document.getElementById('none');
+let cur='SAMSUNG - ANDROID';
+function draw(){
+const t=q.value.toLowerCase().trim(),a=G[cur].filter(n=>n.toLowerCase().includes(t));
+none.hidden=a.length>0;
+list.innerHTML=a.map(n=>'<details><summary>'+n+'</summary>'+vals(cur,n).map((v,i)=>`<div class="s"><span>${names[i]}</span><i><b style="width:${v/2}%"></b></i><span>${v}</span></div>`).join('')+'</details>').join('')}
+for(const g in G){const b=document.createElement('button');b.textContent=g;b.setAttribute('aria-pressed',g==cur);
+b.onclick=()=>{cur=g;q.value='';for(const c of tabs.children)c.setAttribute('aria-pressed',c==b);draw()};tabs.append(b)}
+q.oninput=draw;draw();
+</script>
+</body>
+</html>
